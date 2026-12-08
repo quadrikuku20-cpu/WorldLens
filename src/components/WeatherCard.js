@@ -2,11 +2,23 @@ import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, Text, View } from "react-native";
 import { weatherDescription } from "../utils/formatters";
 
+// Pick an icon that matches the weather code from Open-Meteo
+function iconForCode(code) {
+  if (code === 0) return "sunny-outline";
+  if (code <= 3) return "partly-sunny-outline";
+  if (code === 45 || code === 48) return "cloud-outline";
+  if (code >= 51 && code <= 67) return "rainy-outline";
+  if (code >= 71 && code <= 77) return "snow-outline";
+  if (code >= 80 && code <= 82) return "rainy-outline";
+  if (code >= 95) return "thunderstorm-outline";
+  return "cloud-outline";
+}
+
 // weather = { temperature, humidity, windSpeed, code }
 export default function WeatherCard({ weather }) {
   return (
     <View style={styles.card}>
-      <Ionicons name="partly-sunny-outline" size={40} color="#F5A623" />
+      <Ionicons name={iconForCode(weather.code)} size={40} color="#F5A623" />
       <View style={styles.main}>
         <Text style={styles.temp}>{weather.temperature}°C</Text>
         <Text style={styles.desc}>{weatherDescription(weather.code)}</Text>
