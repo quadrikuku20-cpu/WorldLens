@@ -16,6 +16,8 @@ function iconForCode(code) {
 
 // weather = { temperature, humidity, windSpeed, code }
 export default function WeatherCard({ weather }) {
+  if (!weather) return null; // nothing to show until weather data arrives
+
   return (
     <View style={styles.card}>
       <Ionicons name={iconForCode(weather.code)} size={40} color="#F5A623" />
