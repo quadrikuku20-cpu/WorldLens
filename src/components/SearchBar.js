@@ -1,6 +1,11 @@
 
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, TextInput, View } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+} from 'react-native';
 
 export default function SearchBar({
   value,
@@ -21,6 +26,20 @@ export default function SearchBar({
         placeholderTextColor="#6B7280"
         returnKeyType="search"
       />
+
+      {value.length > 0 && (
+        <Pressable
+          onPress={() => onChangeText('')}
+          accessibilityRole="button"
+          accessibilityLabel="Clear search"
+        >
+          <Ionicons
+            name="close-circle"
+            size={20}
+            color="#6B7280"
+          />
+        </Pressable>
+      )}
     </View>
   );
 }
