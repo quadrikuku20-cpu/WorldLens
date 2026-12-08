@@ -1,10 +1,13 @@
 import { StyleSheet, Text, TouchableOpacity } from 'react-native';
 
-// A pressable label shaped like a pill
-export default function RegionChip({ label, onPress }) {
+// selected = true shows the chip as filled
+export default function RegionChip({ label, selected = false, onPress }) {
   return (
-    <TouchableOpacity style={styles.chip} onPress={onPress}>
-      <Text style={styles.text}>{label}</Text>
+    <TouchableOpacity
+      style={[styles.chip, selected && styles.chipSelected]}
+      onPress={onPress}
+    >
+      <Text style={[styles.text, selected && styles.textSelected]}>{label}</Text>
     </TouchableOpacity>
   );
 }
@@ -19,5 +22,7 @@ const styles = StyleSheet.create({
     marginRight: 8,
     marginBottom: 8,
   },
+  chipSelected: { backgroundColor: '#1F5FA8', borderColor: '#1F5FA8' },
   text: { fontSize: 13, color: '#1F2933' },
+  textSelected: { color: '#FFFFFF', fontWeight: 'bold' },
 });
