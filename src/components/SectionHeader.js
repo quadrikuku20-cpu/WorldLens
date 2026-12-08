@@ -1,16 +1,22 @@
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
-// Title above a section of the page
-export default function SectionHeader({ title }) {
-  return <Text style={styles.title}>{title}</Text>;
+// count is optional: for example count={37} shows "States (37)"
+export default function SectionHeader({ title, count }) {
+  return (
+    <View style={styles.row}>
+      <Text style={styles.title}>{title}</Text>
+      {count !== undefined ? <Text style={styles.count}>({count})</Text> : null}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-  title: {
-    fontSize: 16,
-    fontWeight: "bold",
-    color: "#1F2933",
+  row: {
+    flexDirection: "row",
+    alignItems: "baseline",
     marginTop: 24,
     marginBottom: 10,
   },
+  title: { fontSize: 16, fontWeight: "bold", color: "#1F2933" },
+  count: { fontSize: 13, color: "#6B7280", marginLeft: 8 },
 });
