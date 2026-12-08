@@ -1,8 +1,13 @@
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
-// A box that holds whatever is placed inside it (children)
-export default function InfoCard({ children }) {
-  return <View style={styles.card}>{children}</View>;
+// title is optional: when given, it shows in bold at the top of the card
+export default function InfoCard({ title, children }) {
+  return (
+    <View style={styles.card}>
+      {title ? <Text style={styles.title}>{title}</Text> : null}
+      {children}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -12,5 +17,11 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 16,
     backgroundColor: "#FFFFFF",
+  },
+  title: {
+    fontSize: 14,
+    fontWeight: "bold",
+    color: "#1F2933",
+    marginBottom: 8,
   },
 });
