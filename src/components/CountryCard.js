@@ -1,10 +1,15 @@
-
 import React from 'react';
 import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 // country = { name, capital, population, flag }
-export default function CountryCard({ country, onPress }) {
+// The heart is optional: pass onToggleFavorite to show it
+export default function CountryCard({
+  country,
+  onPress,
+  isFavorite = false,
+  onToggleFavorite,
+}) {
   return (
     <TouchableOpacity style={styles.card} onPress={onPress}>
       {country.flag ? (
@@ -19,7 +24,17 @@ export default function CountryCard({ country, onPress }) {
           Population: {country.population?.toLocaleString() ?? 'N/A'}
         </Text>
       </View>
-      <Ionicons name="chevron-forward" size={20} color="#6B7280" />
+      {onToggleFavorite ? (
+        <TouchableOpacity onPress={onToggleFavorite} hitSlop={10}>
+          <Ionicons
+            name={isFavorite ? 'heart' : 'heart-outline'}
+            size={22}
+            color="#D64545"
+          />
+        </TouchableOpacity>
+      ) : (
+        <Ionicons name="chevron-forward" size={20} color="#6B7280" />
+      )}
     </TouchableOpacity>
   );
 }
