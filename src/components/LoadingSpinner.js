@@ -1,18 +1,18 @@
 import React from 'react';
 import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
 
-// Spinner with a short message. Use it while data is loading.
-export default function LoadingSpinner({ message = 'Loading...' }) {
+// small = true gives a compact spinner for use inside one section
+export default function LoadingSpinner({ message = 'Loading...', small = false }) {
   return (
-    <View style={styles.container}>
-      <ActivityIndicator size="large" color="#1F5FA8" />
-      <Text style={styles.message}>{message}</Text>
+    <View style={[styles.container, small && styles.containerSmall]}>
+      <ActivityIndicator size={small ? 'small' : 'large'} color="#1F5FA8" />
+      {!small ? <Text style={styles.message}>{message}</Text> : null}
     </View>
   );
 }
 
-// TODO (Marc): add a `small` prop for a smaller version used inside one section.
 const styles = StyleSheet.create({
   container: { alignItems: 'center', justifyContent: 'center', padding: 24 },
+  containerSmall: { padding: 8 },
   message: { marginTop: 12, fontSize: 14, color: '#6B7280' },
 });

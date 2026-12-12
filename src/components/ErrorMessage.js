@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-// Error text with an optional "Try again" button. onRetry usually comes from useApiData's refetch.
+// onRetry is optional: when given, a "Try again" button is shown
 export default function ErrorMessage({ message, onRetry }) {
   return (
     <View style={styles.container}>
@@ -17,10 +17,15 @@ export default function ErrorMessage({ message, onRetry }) {
   );
 }
 
-// TODO (Marc): use this and LoadingSpinner in CountryListScreen in place of the inline blocks.
 const styles = StyleSheet.create({
   container: { alignItems: 'center', justifyContent: 'center', padding: 24 },
   message: { marginTop: 12, fontSize: 14, color: '#6B7280', textAlign: 'center' },
-  button: { marginTop: 16, backgroundColor: '#1F5FA8', paddingVertical: 10, paddingHorizontal: 24, borderRadius: 20 },
+  button: {
+    marginTop: 16,
+    backgroundColor: '#1F5FA8',
+    paddingVertical: 10,
+    paddingHorizontal: 24,
+    borderRadius: 20,
+  },
   buttonText: { color: '#FFFFFF', fontWeight: 'bold' },
 });
