@@ -1,11 +1,42 @@
+
 import React from 'react';
-import { TouchableOpacity, Text } from 'react-native';
+import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 // country = { name, capital, population, flag }
 export default function CountryCard({ country, onPress }) {
   return (
-    <TouchableOpacity onPress={onPress}>
-      <Text>{country.name}</Text>
+    <TouchableOpacity style={styles.card} onPress={onPress}>
+      {country.flag ? (
+        <Image source={{ uri: country.flag }} style={styles.flag} />
+      ) : (
+        <View style={styles.flag} />
+      )}
+      <View style={styles.info}>
+        <Text style={styles.name}>{country.name}</Text>
+        <Text style={styles.detail}>Capital: {country.capital}</Text>
+        <Text style={styles.detail}>
+          Population: {country.population?.toLocaleString() ?? 'N/A'}
+        </Text>
+      </View>
+      <Ionicons name="chevron-forward" size={20} color="#6B7280" />
     </TouchableOpacity>
   );
 }
+
+const styles = StyleSheet.create({
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#C9CED6',
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 12,
+    backgroundColor: '#FFFFFF',
+  },
+  flag: { width: 64, height: 44, borderRadius: 4, backgroundColor: '#EEF0F3' },
+  info: { flex: 1, marginLeft: 14 },
+  name: { fontSize: 17, fontWeight: 'bold', marginBottom: 4 },
+  detail: { fontSize: 12, color: '#6B7280', marginBottom: 2 },
+});
